@@ -1,0 +1,6 @@
+{{- with site.Params.feedback_url }}
+<aside class="feedback">
+  <p><strong>Помогите проверить формат.</strong> Четыре вопроса, около минуты, без регистрации и без имени.</p>
+  <a class="feedback-btn" href="{{ . }}" target="_blank" rel="noopener" data-feedback="{{ $.slug }}">Ответить на 4 вопроса</a>
+</aside>
+{{- end }}

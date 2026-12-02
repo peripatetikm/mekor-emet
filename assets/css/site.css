@@ -49,3 +49,7 @@ blockquote { margin: .75rem 0; padding: .25rem 1rem; border-left: 3px solid var(
   .source dl { grid-template-columns: 1fr; }
   .source dt { font-weight: 700; margin-top: .5rem; }
 }
+.feedback { margin: 2.5rem 0 1rem; padding: 1rem 1.1rem; border: 1.5px solid var(--accent); border-radius: .5rem; }
+.feedback p { margin: 0 0 .75rem; }
+.feedback-btn { display: inline-block; padding: .55rem 1rem; min-height: 44px; border-radius: .4rem; text-decoration: none;
+  border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; }

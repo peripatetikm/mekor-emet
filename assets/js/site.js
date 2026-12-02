@@ -1,4 +1,14 @@
 // Кнопки «Скопировать ответ» и ссылки-якоря на карточке. Без библиотек.
+
+// Переход к форме отзыва: событие feedback/<slug> в GoatCounter (на любой странице).
+document.querySelectorAll("[data-feedback]").forEach(function (a) {
+  a.addEventListener("click", function () {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: "feedback/" + a.dataset.feedback, title: "Открыли форму отзыва", event: true });
+    }
+  });
+});
+
 (function () {
   var card = document.querySelector("article.card");
   if (!card) return;

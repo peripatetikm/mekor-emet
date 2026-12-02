@@ -22,5 +22,6 @@
   </section>
   {{ end }}
   <p class="card-license">Текст карточки можно использовать по лицензии CC BY 4.0 со ссылкой на эту страницу.</p>
+  {{ partial "feedback.html" (dict "slug" .Params.slug) }}
 </article>
 {{ end }}
