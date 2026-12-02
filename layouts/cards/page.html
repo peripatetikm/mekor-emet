@@ -1,0 +1,26 @@
+{{ define "title" }}{{ partial "card-title.html" . }} — {{ site.Title }}{{ end }}
+{{ define "main" }}
+<article class="card prose" data-card-id="{{ .Params.id }}" data-slug="{{ .Params.slug }}" data-url="{{ .Permalink }}">
+  <h1>{{ partial "card-title.html" . }}</h1>
+  <p class="card-meta">
+    Карточка {{ .Params.id }} · {{ partial "verdict.html" .Params.verdict }} ·
+    проверено {{ with .Params.checked }}{{ (time .).Format "02.01.2006" }}{{ end }}
+  </p>
+  {{ .Content }}
+  {{ with .Params.sources }}
+  <section class="card-sources">
+    <h2 id="sources">Источники</h2>
+    <ol>
+      {{ range . }}
+      {{ with site.GetPage (printf "/sources/%s" .) }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.author }} — {{ . }}{{ end }}{{ with .Params.issued }}, {{ . }}{{ end }}</li>
+      {{ else }}
+      <li class="missing">Источник «{{ . }}» не найден в библиотеке</li>
+      {{ end }}
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+  <p class="card-license">Текст карточки можно использовать по лицензии CC BY 4.0 со ссылкой на эту страницу.</p>
+</article>
+{{ end }}

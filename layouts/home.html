@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>{{ site.Title }}</h1>
+  <p class="tagline">{{ site.Params.description }}</p>
+  {{ .Content }}
+</section>
+<section>
+  <h2>Мифы</h2>
+  {{ $cards := where site.RegularPages "Section" "cards" }}
+  {{ if $cards }}
+  <ul class="card-list">
+    {{ range $cards.ByParam "id" }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ partial "card-title.html" . }}</a>
+      {{ partial "verdict.html" .Params.verdict }}
+    </li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <p>Карточки появятся здесь после проверки.</p>
+  {{ end }}
+</section>
+{{ end }}

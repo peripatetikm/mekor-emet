@@ -1,0 +1,3 @@
+{{- $v := lower (string .) -}}
+{{- $cls := dict "ложь" "false" "искажение" "distorted" "вырвано из контекста" "context" "частично верно" "partly" "спорно среди исследователей" "disputed" "невозможно проверить" "unverifiable" -}}
+<span class="verdict verdict-{{ index $cls $v | default "unknown" }}">{{ $v | strings.FirstUpper }}</span>

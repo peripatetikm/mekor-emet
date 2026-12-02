@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="prose source">
+  <p class="card-meta">Источник из библиотеки «Мекор Эмет»</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.title_original }}<p class="original-title">{{ . }}</p>{{ end }}
+  <dl>
+    {{ with .Params.type }}<dt>Тип</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.author }}<dt>Автор</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.issued }}<dt>Дата</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.language }}<dt>Язык</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.original_url }}<dt>Оригинал</dt><dd><a href="{{ . }}" rel="noopener" target="_blank">{{ . }}</a></dd>{{ end }}
+    {{ with .Params.archive }}<dt>Архивные копии</dt><dd>{{ range . }}<a href="{{ . }}" rel="noopener" target="_blank">{{ . }}</a><br>{{ end }}</dd>{{ end }}
+    {{ with .Params.file }}<dt>Копия в репозитории</dt><dd>{{ . }}</dd>{{ end }}
+  </dl>
+  {{ .Content }}
+</article>
+{{ end }}

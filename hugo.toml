@@ -1,0 +1,46 @@
+# Настройки сайта «Мекор Эмет» (генератор Hugo, https://gohugo.io).
+# Сборка: hugo   → готовый сайт в папке public/ (в git не попадает).
+# Просмотр: hugo server   → http://localhost:1313/mekor-emet/
+
+baseURL = "https://peripatetikm.github.io/mekor-emet/"
+title = "Мекор Эмет"
+defaultContentLanguage = "ru"
+defaultContentLanguageInSubdir = true   # адреса вида /ru/…, чтобы позже добавить /en/ без переделки
+disableKinds = ["taxonomy", "term", "rss", "sitemap", "robotsTXT"]
+enableGitInfo = false
+
+[languages.ru]
+  label = "Русский"
+  locale = "ru"
+  weight = 1
+
+[permalinks.page]
+  cards = "/m/:slug/"          # карточка: /ru/m/<slug>/
+  sources = "/sources/:filename/"
+
+[params]
+  description = "Мифы об Израиле и евреях — разборы по первоисточникам"
+  # Закрыть сайт от поисковиков (метка noindex). Публичный запуск — только по решению Марка.
+  noindex = true
+  # Счётчик GoatCounter без cookies: код сайта из адреса <код>.goatcounter.com. Пусто — счётчик выключен.
+  goatcounter = ""
+  # Форма «нашли ошибку / предложите миф» (Google-форма). Пусто — ссылка не показывается.
+  feedback_url = ""
+  license_url = "https://creativecommons.org/licenses/by/4.0/deed.ru"
+
+[markup.goldmark.parser.attribute]
+  title = true                 # якоря заголовков в виде {#comment}
+[markup.goldmark.renderer]
+  unsafe = false
+
+# Карточки лежат в content/ru/, библиотека источников — в content/sources/ (она общая для всех языков).
+[[module.mounts]]
+  source = "content/ru"
+  target = "content"
+  [module.mounts.sites.matrix]
+    languages = ["ru"]
+[[module.mounts]]
+  source = "content/sources"
+  target = "content/sources"
+  [module.mounts.sites.matrix]
+    languages = ["ru"]

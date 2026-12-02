@@ -1,0 +1,12 @@
+{{- /* Ссылка вида [текст](src:<id>) ведёт на запись в библиотеке источников. */ -}}
+{{- $dest := .Destination -}}
+{{- if hasPrefix $dest "src:" -}}
+  {{- $id := strings.TrimPrefix "src:" $dest -}}
+  {{- with site.GetPage (printf "/sources/%s" $id) -}}
+<a class="src-link" href="{{ .RelPermalink }}">{{ $.Text }}</a>
+  {{- else -}}
+    {{- errorf "Карточка %s ссылается на источник %q, которого нет в content/sources/" $.Page.File.Path $id -}}
+  {{- end -}}
+{{- else -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if strings.HasPrefix $dest "http" }} rel="noopener" target="_blank"{{ end }}>{{ .Text }}</a>
+{{- end -}}

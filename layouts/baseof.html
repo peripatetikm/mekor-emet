@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- if site.Params.noindex }}
+  <meta name="robots" content="noindex, nofollow">
+  {{- end }}
+  <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Title }} — {{ site.Params.description }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}{{ end }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  {{- $css := resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{- with site.Params.goatcounter }}
+  <script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {{- end }}
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="{{ "ru/" | relURL }}">Мекор Эмет</a>
+    <nav>
+      <a href="{{ "ru/" | relURL }}">Мифы</a>
+      <a href="{{ "ru/kak-my-proveryaem/" | relURL }}">Как мы проверяем</a>
+    </nav>
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <p>Редакция «Мекор Эмет». Тексты — по лицензии <a href="{{ site.Params.license_url }}" rel="license">CC BY 4.0</a>: используйте свободно, указав источник. На первоисточники лицензия не распространяется.</p>
+    {{- with site.Params.feedback_url }}
+    <p><a href="{{ . }}" target="_blank" rel="noopener">Нашли ошибку? Предложите миф</a></p>
+    {{- end }}
+  </footer>
+  {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+</body>
+</html>
