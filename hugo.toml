@@ -23,7 +23,7 @@ enableGitInfo = false
   # Закрыть сайт от поисковиков (метка noindex). Публичный запуск — только по решению Марка.
   noindex = true
   # Счётчик GoatCounter без cookies: код сайта из адреса <код>.goatcounter.com. Пусто — счётчик выключен.
-  goatcounter = ""
+  goatcounter = "mekor-emet"
   # Форма «нашли ошибку / предложите миф» (Google-форма). Пусто — ссылка не показывается.
   feedback_url = "https://docs.google.com/forms/d/e/1FAIpQLSerco4mXT3AI8UArWlYTBLmjtVBotw2wnoirKXFUzrfZhad3Q/viewform"
   license_url = "https://creativecommons.org/licenses/by/4.0/deed.ru"
