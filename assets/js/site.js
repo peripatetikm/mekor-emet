@@ -15,10 +15,17 @@ document.querySelectorAll("[data-feedback]").forEach(function (a) {
   var url = card.dataset.url;
   var slug = card.dataset.slug;
 
-  // Текст раздела: все блоки после заголовка до следующего заголовка того же уровня.
+  // Конец раздела: следующий заголовок H1/H2 или служебный блок после текста карточки
+  // (список источников, лицензия, отзыв) — у «реплики» ответ для комментария идёт последним.
+  function isEnd(el) {
+    return !el || /^H[1-2]$/.test(el.tagName) || el.tagName === "SECTION" || el.tagName === "ASIDE" ||
+      el.classList.contains("card-license");
+  }
+
+  // Текст раздела: все блоки после заголовка до конца раздела.
   function sectionText(h) {
     var parts = [];
-    for (var el = h.nextElementSibling; el && !/^H[1-2]$/.test(el.tagName); el = el.nextElementSibling) {
+    for (var el = h.nextElementSibling; !isEnd(el); el = el.nextElementSibling) {
       if (el.classList.contains("copy-bar")) continue;
       parts.push(el.innerText.trim());
     }
@@ -40,7 +47,9 @@ document.querySelectorAll("[data-feedback]").forEach(function (a) {
     }
   }
 
-  ["comment", "debate"].forEach(function (id) {
+  // Три копируемых блока; счётчик различает их по id (copy/<slug>/reply|comment|debate).
+  var LABEL = { reply: "Скопировать реплику", comment: "Скопировать ответ", debate: "Скопировать ответ" };
+  ["reply", "comment", "debate"].forEach(function (id) {
     var h = document.getElementById(id);
     if (!h) return;
     var bar = document.createElement("div");
@@ -48,19 +57,19 @@ document.querySelectorAll("[data-feedback]").forEach(function (a) {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "copy-btn";
-    btn.textContent = "Скопировать ответ";
+    btn.textContent = LABEL[id];
     btn.addEventListener("click", function () {
       var text = sectionText(h) + "\n\nИсточники и подробности: " + url + "#" + id;
       copy(text).then(function () {
         btn.textContent = "Скопировано ✓";
-        setTimeout(function () { btn.textContent = "Скопировать ответ"; }, 2000);
+        setTimeout(function () { btn.textContent = LABEL[id]; }, 2000);
       });
       count("copy/" + slug + "/" + id, "Скопировали ответ (" + id + ")");
     });
     bar.appendChild(btn);
     // ставим кнопку в конец раздела
     var last = h;
-    for (var el = h.nextElementSibling; el && !/^H[1-2]$/.test(el.tagName); el = el.nextElementSibling) last = el;
+    for (var el = h.nextElementSibling; !isEnd(el); el = el.nextElementSibling) last = el;
     last.insertAdjacentElement("afterend", bar);
   });
 

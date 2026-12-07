@@ -14,7 +14,7 @@ strength: A
 other_side: false
 text_url: https://web.archive.org/web/20260723113717id_/https://www.idf.il/en/mini-sites/idf-press-releases-israel-at-war/january-25-pr/summary-of-findings-from-the-inquiry-into-the-deaths-of-tomer-eliaz-arava-and-dikla-arava-on-october-7th-at-kibbutz-nahal-oz/
 text_sha256: "216467808ce739ac76b34cd2b16d78612f10d1aa2dd681559ec97f16e008d562"
-text_fetched: "2026-12-02"
+text_fetched: "2026-12-07"
 ---
 
 Пресс-релиз ЦАХАЛ: армия признаёт, что подросток из Нахаль-Оза «весьма вероятно» убит огнём ЦАХАЛ по ошибке опознания, а его мать — «с разумной вероятностью» огнём по машине похитителей.

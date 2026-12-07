@@ -28,7 +28,7 @@ blockquote { margin: .75rem 0; padding: .25rem 1rem; border-left: 3px solid var(
 .card-meta { color: var(--muted); font-size: .9rem; margin: 1rem 0 0; }
 .verdict { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .02em; padding: .05rem .5rem; border-radius: .25rem;
   border: 1.5px solid currentColor; white-space: nowrap; }
-.verdict-false { color: var(--false); } .verdict-distorted { color: var(--distorted); } .verdict-context { color: var(--context); }
+.verdict-false, .verdict-libel { color: var(--false); } .verdict-distorted, .verdict-inverted { color: var(--distorted); } .verdict-insult { color: var(--context); }
 .verdict-partly { color: var(--partly); } .verdict-disputed { color: var(--disputed); } .verdict-unverifiable, .verdict-unknown { color: var(--unverifiable); }
 #comment + p, #debate + p { font-size: 1.02rem; }
 .copy-bar { margin: .5rem 0 1rem; }

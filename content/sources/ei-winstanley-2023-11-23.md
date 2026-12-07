@@ -13,8 +13,8 @@ license: ''
 strength: D
 other_side: true
 text_url: ''
-text_sha256: "86bd9faec46a0f67f38329e90fd1cc98f0d26eb42e5744cb01148d610fe1942e"
-text_fetched: "2026-12-02"
+text_sha256: "490eecd8c7df62697aac9b2f8857478a1e1ff7c06e979577391c2fb6a72b1ac0"
+text_fetched: "2026-12-07"
 ---
 
 Одна из ранних англоязычных публикаций с формулой «многих, если не большинства» мирных жителей убил сам Израиль; авторская перепечатка статьи The Electronic Intifada. Нужна как источник происхождения тезиса, не как довод.

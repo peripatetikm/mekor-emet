@@ -8,11 +8,13 @@
     python tools/check_cards.py --import-yaml id1 id2   # перенести записи sources/<id>.yaml в content/sources/<id>.md
 
 Что проверяет:
-1. Служебный блок: ровно поля id, lang, slug, verdict, checked, sources; вердикт из шкалы.
-2. Разделы и якоря в нужном порядке; ответ для комментария — не длиннее 400 знаков.
+1. Служебный блок: ровно поля id, lang, slug, verdict, response, checked, sources; вердикт и тип ответа из шкалы.
+2. Разделы и якоря в нужном порядке (у «реплики» — только первые четыре); ответ для комментария —
+   не длиннее 400 знаков; в карточке нет слова «миф».
 3. Каждый источник из поля sources есть в библиотеке content/sources/ и используется в тексте;
    каждая ссылка src:<id> в тексте есть в поле sources.
 4. Каждая цитата «> «…»» дословно есть в тексте своего источника (ссылка src:<id> ниже цитаты).
+   У «доказательств» хотя бы одна цитата обязательна, у «реплики» — нет.
 5. У каждого источника есть архивная копия; в сетевом режиме — оригинал и архив отвечают.
 
 Код выхода 1, если есть хоть одна ошибка: такая карточка Марку не отправляется.
@@ -43,10 +45,12 @@ OLD = ROOT / "sources"
 TEXTS = OLD / "text"
 UA = vq.USER_AGENT
 
-FIELDS = ["id", "lang", "slug", "verdict", "checked", "sources"]
-VERDICTS = {"ложь", "искажение", "вырвано из контекста", "частично верно",
+FIELDS = ["id", "lang", "slug", "verdict", "response", "checked", "sources"]
+VERDICTS = {"навет", "ложь", "передёргивание", "подмена", "оскорбление", "частично верно",
             "спорно среди исследователей", "невозможно проверить"}
-SECTIONS = ["claim", "verdict", "comment", "debate", "evidence", "truth", "objections"]
+RESPONSES = {"доказательства", "реплика"}
+SECTIONS_FULL = ["claim", "verdict", "reply", "comment", "debate", "evidence", "truth", "objections"]
+SECTIONS_REPLY = ["claim", "verdict", "reply", "comment"]
 TYPE_RU = {"document": "документ", "court": "суд", "investigation": "расследование", "study": "исследование",
            "book": "книга", "museum": "музей", "compendium": "справочник", "media": "СМИ", "statement": "заявление"}
 
@@ -262,19 +266,28 @@ def check_card(path: Path, lib: dict, texts: dict, offline: bool, today: str) ->
         errs.append("id — не 4 цифры в кавычках")
     if meta.get("slug") != path.stem:
         errs.append(f"slug «{meta.get('slug')}» не совпадает с именем файла «{path.stem}»")
+    response = str(meta.get("response", ""))
+    if response not in RESPONSES:
+        errs.append(f"тип ответа «{response}» не из списка {sorted(RESPONSES)}")
+    full = response != "реплика"
+    need = SECTIONS_FULL if full else SECTIONS_REPLY
     found = re.findall(r"\{#([a-z0-9-]+)\}", body)
-    order = [a for a in found if a in SECTIONS]
-    if order != SECTIONS:
-        errs.append(f"разделы/якоря {order}, нужно {SECTIONS}")
+    order = [a for a in found if a in SECTIONS_FULL]
+    if order != need:
+        errs.append(f"разделы/якоря {order}, нужно {need}")
+    if not plain(section_text(body, "reply")):
+        errs.append("пустой раздел «Короткая реплика»")
+    if re.search(r"(?<![а-яё])миф", body, re.I):
+        errs.append("в тексте есть слово «миф» — пишем «утверждение»")
     comment = plain(section_text(body, "comment"))
     if len(comment) > 400:
         errs.append(f"ответ для комментария {len(comment)} знаков (> 400)")
     verdict_line = plain(section_text(body, "verdict"))
     if not verdict_line.lower().startswith(str(meta.get("verdict", "")).lower()):
         errs.append("раздел «Вердикт» не начинается со слова вердикта из поля verdict")
-    if not section_text(body, "truth"):
+    if full and not section_text(body, "truth"):
         errs.append("пустой раздел «Что в утверждении правда или спорно»")
-    if len(re.findall(r"\{#objection-", body)) < 2:
+    if full and len(re.findall(r"\{#objection-", body)) < 2:
         errs.append("меньше двух возражений")
 
     listed = [str(s) for s in meta.get("sources") or []]
@@ -289,7 +302,7 @@ def check_card(path: Path, lib: dict, texts: dict, offline: bool, today: str) ->
             errs.append(f"ссылка src:{sid} в тексте, но источника нет в поле sources")
 
     quotes = quotes_with_sources(body)
-    if not quotes:
+    if full and not quotes:
         errs.append("нет ни одной цитаты")
     for q, sid, line in quotes:
         if len(q.split()) < 5:

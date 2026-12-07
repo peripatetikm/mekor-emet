@@ -14,7 +14,7 @@ strength: D
 other_side: false
 text_url: https://web.archive.org/web/20260917151727id_/https://www.timesofisrael.com/pa-falsely-says-oct-7-rave-massacre-was-committed-by-idf-netanyahu-preposterous/
 text_sha256: "63c02ff7b5271db875c292edd83ed925df6bb9676768bb6b9bdb881cdc1c15bb"
-text_fetched: "2026-12-02"
+text_fetched: "2026-12-07"
 ---
 
 Заметка о заявлении МИД Палестинской администрации (ноябрь 2023), будто все 364 погибших на фестивале Nova убиты израильскими силами по «протоколу Ганнибал», об исходной публикации Haaretz и об ответе полиции. Указатель на происхождение тезиса.

@@ -18,7 +18,7 @@
   <header class="site-header">
     <a class="logo" href="{{ "ru/" | relURL }}">Мекор Эмет</a>
     <nav>
-      <a href="{{ "ru/" | relURL }}">Мифы</a>
+      <a href="{{ "ru/" | relURL }}">Утверждения</a>
       <a href="{{ "ru/kak-my-proveryaem/" | relURL }}">Как мы проверяем</a>
     </nav>
   </header>
@@ -28,7 +28,7 @@
   <footer class="site-footer">
     <p>Редакция «Мекор Эмет». Тексты — по лицензии <a href="{{ site.Params.license_url }}" rel="license">CC BY 4.0</a>: используйте свободно, указав источник. На первоисточники лицензия не распространяется.</p>
     {{- with site.Params.feedback_url }}
-    <p><a href="{{ . }}" target="_blank" rel="noopener">Нашли ошибку? Предложите миф</a></p>
+    <p><a href="{{ . }}" target="_blank" rel="noopener">Нашли ошибку? Предложите утверждение</a></p>
     {{- end }}
   </footer>
   {{- $js := resources.Get "js/site.js" | minify | fingerprint }}

@@ -14,7 +14,7 @@ strength: C
 other_side: false
 text_url: ''
 text_sha256: "3c048bf64467fd06f938439ac05eb61228e5515cff93c57dd8f9287d6ed119f6"
-text_fetched: "2026-12-02"
+text_fetched: "2026-12-07"
 ---
 
 Доклад израильской академической группы о сексуальном насилии 7 октября и в плену.
